@@ -1,4 +1,4 @@
-package com.example.funny_joke_app.models
+package com.example.funny_joke_app.models.data
 
 data class ErrorResponse(
     val errorNumber: Int,

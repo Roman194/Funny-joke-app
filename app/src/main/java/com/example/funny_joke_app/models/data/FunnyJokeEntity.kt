@@ -1,4 +1,6 @@
-package com.example.funny_joke_app.models
+package com.example.funny_joke_app.models.data
+
+import com.example.funny_joke_app.models.FunnyJokeUI
 
 data class FunnyJokeEntity(
     val id: Int = 0,

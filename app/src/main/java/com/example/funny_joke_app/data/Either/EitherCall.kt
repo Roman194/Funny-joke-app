@@ -1,6 +1,6 @@
 package com.example.funny_joke_app.data.Either
 
-import com.example.funny_joke_app.models.ErrorResponse
+import com.example.funny_joke_app.models.data.ErrorResponse
 import okhttp3.Request
 import okio.Timeout
 import retrofit2.Call

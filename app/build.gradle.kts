@@ -1,7 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.secrets.gradle.plugin)
+    alias(libs.plugins.dagger.hilt.android)
 }
 
 android {
@@ -42,11 +44,28 @@ android {
 }
 
 dependencies {
+    //Retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.scalars)
 
+    //Coil
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
+
+    //Moshi
+    implementation (libs.moshi)
+    implementation(libs.moshi.kotlin)
+    implementation (libs.converter.moshi)
+
+    //Dagger Hilt
+    implementation(libs.hilt.android)
+    implementation (libs.androidx.room.ktx)
+    ksp(libs.hilt.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
+
+    // Room
+    ksp(libs.androidx.room.compiler)
+    androidTestImplementation(libs.androidx.room.testing)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

@@ -15,7 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.funny_joke_app.ui.FunnyJokeScreen
 import com.example.funny_joke_app.ui.FunnyJokeViewModel
-import com.example.funny_joke_app.ui.FunnyJokeViewModelFactory
 import com.example.funny_joke_app.ui.theme.Funny_Joke_AppTheme
 import kotlin.getValue
 import com.example.funny_joke_app.data.FunnyJokeRepository

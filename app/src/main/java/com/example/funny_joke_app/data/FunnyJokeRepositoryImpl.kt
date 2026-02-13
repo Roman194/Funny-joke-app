@@ -1,17 +1,21 @@
 package com.example.funny_joke_app.data
 
 import com.example.funny_joke_app.data.Either.Either
-import com.example.funny_joke_app.models.ErrorResponse
-import com.example.funny_joke_app.models.FunnyJokeDTO
-import com.example.funny_joke_app.models.FunnyJokeEntity
+import com.example.funny_joke_app.models.data.ErrorResponse
+import com.example.funny_joke_app.models.data.FunnyJokeDTO
+import com.example.funny_joke_app.models.data.FunnyJokeEntity
 import kotlinx.coroutines.delay
 import java.time.LocalDateTime
 
 class FunnyJokeRepositoryImpl(): FunnyJokeRepository {
     override suspend fun GetNewJoke(): Either<ErrorResponse, FunnyJokeDTO> {
+        //TODO: Implement actual network call to fetch a new joke from an API (https://api.humorapi.com/jokes/random). Don't
+        // forget to include the required API key in the request query parameters for authentication (BuildConfig.HUMOR_API_KEY)
+
+        //TODO: Implement actual network call to fetch a new duck image from an API (https://random-d.uk/api/random or https://random-d.uk/api/randomimg)
+        // and include the image URL in the returned FunnyJokeDTO
 
         delay(1000L); // Simulate network delay
-
         val currentDateTime = LocalDateTime.now().second
         if (currentDateTime % 2 == 1){
             return Either.success(
@@ -36,6 +40,8 @@ class FunnyJokeRepositoryImpl(): FunnyJokeRepository {
     }
 
     override suspend fun GetSavedJoke(): Either<ErrorResponse, FunnyJokeEntity> {
+        //TODO: Implement actual database call to fetch a random saved joke from local storage (Room database)
+
         delay(1000L) // Simulate database delay
 
         val currentDateTime = LocalDateTime.now().second
@@ -60,6 +66,8 @@ class FunnyJokeRepositoryImpl(): FunnyJokeRepository {
     }
 
     override suspend fun SaveJoke(funnyJokeEntity: FunnyJokeEntity): Either<ErrorResponse, FunnyJokeEntity> {
+        //TODO: Implement actual database call to save the provided joke with duck image to local storage (Room database)
+
         delay(800L) // Simulate database delay
 
         val currentDateTime = LocalDateTime.now().second

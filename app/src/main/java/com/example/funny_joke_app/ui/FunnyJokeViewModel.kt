@@ -7,11 +7,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.funny_joke_app.data.Either.Either
 import com.example.funny_joke_app.data.FunnyJokeRepository
-import com.example.funny_joke_app.models.FunnyJokeEntity
 import com.example.funny_joke_app.models.FunnyJokeUI
 import com.example.funny_joke_app.models.ToEntity
-import com.example.funny_joke_app.models.ToUI
-import com.example.funny_joke_app.models.toStringType
+import com.example.funny_joke_app.models.data.ToUI
+import com.example.funny_joke_app.models.data.toStringType
 import kotlinx.coroutines.launch
 
 class FunnyJokeViewModel(val repository: FunnyJokeRepository): ViewModel(){

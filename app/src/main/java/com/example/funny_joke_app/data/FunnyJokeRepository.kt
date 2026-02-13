@@ -1,9 +1,9 @@
 package com.example.funny_joke_app.data
 
 import com.example.funny_joke_app.data.Either.Either
-import com.example.funny_joke_app.models.ErrorResponse
-import com.example.funny_joke_app.models.FunnyJokeDTO
-import com.example.funny_joke_app.models.FunnyJokeEntity
+import com.example.funny_joke_app.models.data.ErrorResponse
+import com.example.funny_joke_app.models.data.FunnyJokeDTO
+import com.example.funny_joke_app.models.data.FunnyJokeEntity
 
 interface FunnyJokeRepository {
 
