@@ -5,3 +5,10 @@ data class FunnyJokeEntity(
     val joke_text: String,
     val duck_image: String
 )
+
+fun FunnyJokeEntity.ToUI() =
+    FunnyJokeUI(
+        jokeText = joke_text,
+        duckImage = duck_image,
+        isJokeFromStore = true
+    )

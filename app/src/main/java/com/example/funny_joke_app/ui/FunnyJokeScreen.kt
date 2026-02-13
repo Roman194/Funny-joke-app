@@ -2,22 +2,27 @@ package com.example.funny_joke_app.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.funny_joke_app.ui.components.FunnyJokeError
-import com.example.funny_joke_app.ui.components.FunnyJokeLoading
-import com.example.funny_joke_app.ui.components.FunnyJokeStart
-import com.example.funny_joke_app.ui.components.FunnyJokeSuccess
+import com.example.funny_joke_app.ui.components.FunnyJokeTopField
+import com.example.funny_joke_app.ui.screens.FunnyJokeError
+import com.example.funny_joke_app.ui.screens.FunnyJokeLoading
+import com.example.funny_joke_app.ui.screens.FunnyJokeSuccess
 
 @Composable
-fun FunnyJokeScreen(modifier: Modifier = Modifier, funnyJokeUiState: FunnyJokeUiState){
+fun FunnyJokeScreen(funnyJokeUiState: FunnyJokeUiState, onAction: (FunnyJokeAction) -> Unit) {
     when(funnyJokeUiState) {
-        FunnyJokeUiState.Start -> FunnyJokeStart()
-        FunnyJokeUiState.Loading -> FunnyJokeLoading()
+        FunnyJokeUiState.Start -> FunnyJokeTopField(
+            isError = false,
+            isLoading = false,
+            onAction = onAction
+        )
+        is FunnyJokeUiState.Loading -> FunnyJokeLoading()
         is FunnyJokeUiState.Success -> FunnyJokeSuccess(
-            currentJoke = funnyJokeUiState.currentJoke,
-            currentDuckPhoto = funnyJokeUiState.currentDuckImage
+            currentJoke = funnyJokeUiState.funnyJoke,
+            onAction = onAction
         )
         is FunnyJokeUiState.Error -> FunnyJokeError(
-            errorMessage = funnyJokeUiState.errorMessage
+            errorMessage = funnyJokeUiState.errorMessage,
+            onAction = onAction
         )
     }
 }

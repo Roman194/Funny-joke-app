@@ -4,3 +4,10 @@ data class FunnyJokeDTO(
     val currentJoke: String,
     val currentDuckImage: String
 )
+
+fun FunnyJokeDTO.ToUI() =
+    FunnyJokeUI(
+        jokeText = currentJoke,
+        duckImage = currentDuckImage,
+        isJokeFromStore = false
+    )

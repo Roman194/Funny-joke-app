@@ -6,7 +6,7 @@ import retrofit2.CallAdapter
 import retrofit2.Retrofit
 import java.lang.reflect.ParameterizedType
 import java.lang.reflect.Type
-import com.example.find_similar_artists_app.models.data.ErrorResponse
+import com.example.funny_joke_app.models.ErrorResponse
 
 internal class EitherCallAdapterFactory : CallAdapter.Factory() {
 
