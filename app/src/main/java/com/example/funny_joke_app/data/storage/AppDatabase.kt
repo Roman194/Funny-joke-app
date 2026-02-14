@@ -1,0 +1,10 @@
+package com.example.funny_joke_app.data.storage
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import com.example.funny_joke_app.models.data.FunnyJokeEntity
+
+@Database(entities = [FunnyJokeEntity::class], version = 1)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun funnyJokeDao(): FunnyJokeDao
+}

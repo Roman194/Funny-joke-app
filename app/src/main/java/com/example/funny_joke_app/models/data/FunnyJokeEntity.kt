@@ -1,9 +1,12 @@
 package com.example.funny_joke_app.models.data
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import com.example.funny_joke_app.models.FunnyJokeUI
 
+@Entity(tableName = "saved_jokes")
 data class FunnyJokeEntity(
-    val id: Int = 0,
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val joke_text: String,
     val duck_image: String
 )
