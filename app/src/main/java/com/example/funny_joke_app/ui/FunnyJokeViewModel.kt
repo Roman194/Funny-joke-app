@@ -10,7 +10,6 @@ import com.example.funny_joke_app.data.FunnyJokeRepository
 import com.example.funny_joke_app.models.FunnyJokeUI
 import com.example.funny_joke_app.models.ToEntity
 import com.example.funny_joke_app.models.data.ToUI
-import com.example.funny_joke_app.models.data.toStringType
 import kotlinx.coroutines.launch
 
 class FunnyJokeViewModel(val repository: FunnyJokeRepository): ViewModel(){
@@ -37,7 +36,7 @@ class FunnyJokeViewModel(val repository: FunnyJokeRepository): ViewModel(){
             funnyJokeUiState = when(response){
                 is Either.Fail ->
                     FunnyJokeUiState.Error(
-                        errorMessage = response.value.toStringType()
+                        errorResponse = response.value
                     )
 
                 is Either.Success ->
@@ -58,7 +57,7 @@ class FunnyJokeViewModel(val repository: FunnyJokeRepository): ViewModel(){
             funnyJokeUiState = when(response){
                 is Either.Fail ->
                     FunnyJokeUiState.Error(
-                        errorMessage = response.value.toStringType()
+                        errorResponse = response.value
                     )
 
                 is Either.Success ->
@@ -79,7 +78,7 @@ class FunnyJokeViewModel(val repository: FunnyJokeRepository): ViewModel(){
             funnyJokeUiState = when(response){
                 is Either.Fail ->
                     FunnyJokeUiState.Error(
-                        errorMessage = response.value.toStringType()
+                        errorResponse = response.value
                     )
 
                 is Either.Success ->

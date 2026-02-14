@@ -1,7 +1,6 @@
 package com.example.funny_joke_app.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import com.example.funny_joke_app.ui.components.FunnyJokeTopField
 import com.example.funny_joke_app.ui.screens.FunnyJokeError
 import com.example.funny_joke_app.ui.screens.FunnyJokeLoading
@@ -21,7 +20,7 @@ fun FunnyJokeScreen(funnyJokeUiState: FunnyJokeUiState, onAction: (FunnyJokeActi
             onAction = onAction
         )
         is FunnyJokeUiState.Error -> FunnyJokeError(
-            errorMessage = funnyJokeUiState.errorMessage,
+            errorResponse = funnyJokeUiState.errorResponse,
             onAction = onAction
         )
     }

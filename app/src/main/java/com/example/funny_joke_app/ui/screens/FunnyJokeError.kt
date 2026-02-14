@@ -9,11 +9,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.funny_joke_app.models.data.ErrorResponse
 import com.example.funny_joke_app.ui.FunnyJokeAction
 import com.example.funny_joke_app.ui.components.FunnyJokeTopField
 
 @Composable
-fun FunnyJokeError(errorMessage: String, onAction: (FunnyJokeAction) -> Unit){
+fun FunnyJokeError(errorResponse: ErrorResponse, onAction: (FunnyJokeAction) -> Unit){
     Column {
         FunnyJokeTopField(
             isError = true,
@@ -22,14 +23,16 @@ fun FunnyJokeError(errorMessage: String, onAction: (FunnyJokeAction) -> Unit){
         )
 
         Surface(
-            color = MaterialTheme.colorScheme.error,
+            color =
+                if(errorResponse.errorNumber == 600) MaterialTheme.colorScheme.secondary
+                else MaterialTheme.colorScheme.error,
             shape = MaterialTheme.shapes.small,
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth()
         ){
             Text(
-                text = errorMessage,
+                text = errorResponse.errorMessage,
                 color = androidx.compose.ui.graphics.Color.White,
                 modifier = Modifier.padding(16.dp)
             )

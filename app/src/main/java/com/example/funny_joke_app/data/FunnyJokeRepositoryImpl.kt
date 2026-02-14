@@ -56,9 +56,9 @@ class FunnyJokeRepositoryImpl(): FunnyJokeRepository {
         }else{
             return Either.fail(
                 ErrorResponse(
-                    errorNumber = 123456,
-                    errorMessage = "Failed to fetch saved joke. Please try again.",
-                    errorCause = "Database error or no saved jokes found."
+                    errorNumber = 600,
+                    errorMessage = "No saved jokes found ): \r\nSave something first to get saved jokes",//Failed to fetch saved joke. Please try again.
+                    errorCause = "Database error."
                 )
             )
         }
