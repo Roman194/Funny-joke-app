@@ -50,14 +50,12 @@ object DataModule {
     fun provideFunnyJokeRepository(
         humorApiService: HumorApiService,
         duckApiService: DuckApiService,
-        funnyJokeDao: FunnyJokeDao,
-        @ApplicationContext context: Context
+        funnyJokeDao: FunnyJokeDao
     ): FunnyJokeRepository {
         return FunnyJokeRepositoryImpl(
             humorApiService = humorApiService,
             duckApiService = duckApiService,
-            funnyJokeDao = funnyJokeDao,
-            context = context
+            funnyJokeDao = funnyJokeDao
         )
     }
 }

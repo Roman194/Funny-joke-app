@@ -1,6 +1,5 @@
 package com.example.funny_joke_app.data
 
-import android.content.Context
 import android.util.Log
 import com.example.funny_joke_app.BuildConfig
 import com.example.funny_joke_app.data.Either.Either
@@ -8,8 +7,6 @@ import com.example.funny_joke_app.data.network.DuckApiService
 import com.example.funny_joke_app.data.network.HumorApiService
 import com.example.funny_joke_app.data.network.NetworkUrlUtil
 import com.example.funny_joke_app.data.storage.FunnyJokeDao
-import com.example.funny_joke_app.data.storage.toRoomEntity
-import com.example.funny_joke_app.data.storage.toDomainEntity
 import com.example.funny_joke_app.models.data.ErrorResponse
 import com.example.funny_joke_app.models.data.FunnyJokeDTO
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
@@ -18,8 +15,7 @@ import javax.inject.Inject
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
     private val duckApiService: DuckApiService,
-    private val funnyJokeDao: FunnyJokeDao,
-    private val context: Context
+    private val funnyJokeDao: FunnyJokeDao
 ) : FunnyJokeRepository {
 
     override suspend fun GetNewJoke(): Either<ErrorResponse, FunnyJokeDTO> {
@@ -70,7 +66,7 @@ class FunnyJokeRepositoryImpl @Inject constructor(
             val savedJoke = funnyJokeDao.getRandomJoke()
 
             if (savedJoke != null) {
-                Either.success(savedJoke.toDomainEntity())
+                Either.success(savedJoke)
             } else {
                 Either.fail(
                     ErrorResponse(
@@ -94,8 +90,7 @@ class FunnyJokeRepositoryImpl @Inject constructor(
 
     override suspend fun SaveJoke(funnyJokeEntity: FunnyJokeEntity): Either<ErrorResponse, FunnyJokeEntity> {
         return try {
-            val roomEntity = funnyJokeEntity.toRoomEntity()
-            val insertedId = funnyJokeDao.insertJoke(roomEntity)
+            val insertedId = funnyJokeDao.insertJoke(funnyJokeEntity)
 
             // Возвращаем сохраненную сущность с обновленным ID
             val savedEntity = funnyJokeEntity.copy(id = insertedId.toInt())

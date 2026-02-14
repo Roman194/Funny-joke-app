@@ -7,7 +7,7 @@ import retrofit2.http.Query
 interface HumorApiService {
     @GET("jokes/random")
     suspend fun getRandomJoke(
-        @Query("api_key") apiKey: String
+        @Query("api-key") apiKey: String
     ): HumorJokeResponse
 }
 
