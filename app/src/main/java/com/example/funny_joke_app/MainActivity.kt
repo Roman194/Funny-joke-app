@@ -19,8 +19,14 @@ import com.example.funny_joke_app.ui.theme.Funny_Joke_AppTheme
 import kotlin.getValue
 import com.example.funny_joke_app.data.FunnyJokeRepository
 import com.example.funny_joke_app.data.FunnyJokeRepositoryImpl
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+//GigaCode 3rd prompt 1st attempt
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @Inject
+    lateinit var funnyJokeRepository: FunnyJokeRepository
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter", "ViewModelConstructorInComposable")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,11 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             Funny_Joke_AppTheme {
 
-                val repository by lazy {
-                    FunnyJokeRepositoryImpl()
-                }
-
-                val funnyJokeViewModel = FunnyJokeViewModel(repository)
+                val funnyJokeViewModel = FunnyJokeViewModel(funnyJokeRepository)
 
                 Scaffold(modifier = Modifier.fillMaxSize()) {
                     FunnyJokeScreen(

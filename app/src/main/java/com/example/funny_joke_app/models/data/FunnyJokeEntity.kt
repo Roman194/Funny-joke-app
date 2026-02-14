@@ -1,5 +1,9 @@
 package com.example.funny_joke_app.models.data
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "funny_jokes")
 import com.example.funny_joke_app.models.FunnyJokeUI
 
 data class FunnyJokeEntity(
