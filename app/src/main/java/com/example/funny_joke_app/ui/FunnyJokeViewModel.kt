@@ -10,9 +10,14 @@ import com.example.funny_joke_app.data.FunnyJokeRepository
 import com.example.funny_joke_app.models.FunnyJokeUI
 import com.example.funny_joke_app.models.ToEntity
 import com.example.funny_joke_app.models.data.ToUI
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class FunnyJokeViewModel(val repository: FunnyJokeRepository): ViewModel(){
+@HiltViewModel
+class FunnyJokeViewModel @Inject constructor(
+    val repository: FunnyJokeRepository
+): ViewModel(){
 
     var funnyJokeUiState: FunnyJokeUiState by mutableStateOf(FunnyJokeUiState.Start)
 

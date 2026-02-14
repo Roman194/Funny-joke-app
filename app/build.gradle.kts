@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
 
     // Room
+    implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     androidTestImplementation(libs.androidx.room.testing)
 

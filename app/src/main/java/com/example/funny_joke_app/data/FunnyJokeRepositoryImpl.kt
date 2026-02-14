@@ -1,90 +1,112 @@
 package com.example.funny_joke_app.data
 
+import android.content.Context
+import android.util.Log
+import com.example.funny_joke_app.BuildConfig
 import com.example.funny_joke_app.data.Either.Either
+import com.example.funny_joke_app.data.network.DuckApiService
+import com.example.funny_joke_app.data.network.HumorApiService
+import com.example.funny_joke_app.data.network.NetworkUrlUtil
+import com.example.funny_joke_app.data.storage.FunnyJokeDao
+import com.example.funny_joke_app.data.storage.toRoomEntity
+import com.example.funny_joke_app.data.storage.toDomainEntity
 import com.example.funny_joke_app.models.data.ErrorResponse
 import com.example.funny_joke_app.models.data.FunnyJokeDTO
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
-import kotlinx.coroutines.delay
-import java.time.LocalDateTime
+import javax.inject.Inject
 
-class FunnyJokeRepositoryImpl(): FunnyJokeRepository {
+class FunnyJokeRepositoryImpl @Inject constructor(
+    private val humorApiService: HumorApiService,
+    private val duckApiService: DuckApiService,
+    private val funnyJokeDao: FunnyJokeDao,
+    private val context: Context
+) : FunnyJokeRepository {
+
     override suspend fun GetNewJoke(): Either<ErrorResponse, FunnyJokeDTO> {
-        //TODO: Implement actual network call to fetch a new joke from an API (https://api.humorapi.com/jokes/random). Don't
-        // forget to include the required API key in the request query parameters for authentication (BuildConfig.HUMOR_API_KEY)
+        return try {
+            // Получаем шутку с Humor API
+            val jokeResponse = humorApiService.getRandomJoke(BuildConfig.HUMOR_API_KEY)
 
-        //TODO: Implement actual network call to fetch a new duck image from an API (https://random-d.uk/api/random or https://random-d.uk/api/randomimg)
-        // and include the image URL in the returned FunnyJokeDTO
+            // Получаем случайное изображение утки с Duck API
+            val duckResponse = duckApiService.getRandomDuckImage()
 
-        delay(1000L); // Simulate network delay
-        val currentDateTime = LocalDateTime.now().second
-        if (currentDateTime % 2 == 1){
-            return Either.success(
+            // Преобразуем URL изображения с http на https
+            val httpsImageUrl = NetworkUrlUtil.convertDuckImageUrlToHttps(duckResponse.url)
+
+            Either.success(
                 FunnyJokeDTO(
-                    currentJoke = "Why did the duck cross the road? To get to the other side!",
-                    currentDuckImage = "https://kartinki.pics/uploads/posts/2022-03/1646974026_3-kartinkin-net-p-kartinki-dedpula-3.jpg"
+                    currentJoke = jokeResponse.joke,
+                    currentDuckImage = httpsImageUrl
                 )
             )
-
-
-        } else{
-               return Either.fail(
-                     ErrorResponse(
-                         errorNumber = 456789 ,
-                         errorMessage = "Failed to fetch joke. Please try again.",
-                         errorCause = "Network error or server issue."
-                     )
-               )
+        } catch (exception: Exception) {
+            Log.e("FunnyJokeRepository", "Error fetching new joke", exception)
+            Either.fail(
+                ErrorResponse(
+                    errorNumber = 700,
+                    errorMessage = "Failed to fetch joke. Please try again.",
+                    errorCause = exception.message ?: "Network error or server issue."
+                )
+            )
         }
-
-
     }
 
     override suspend fun GetSavedJoke(): Either<ErrorResponse, FunnyJokeEntity> {
-        //TODO: Implement actual database call to fetch a random saved joke from local storage (Room database)
+        return try {
+            // Проверяем наличие сохраненных шуток в БД
+            val jokesCount = funnyJokeDao.getJokesCount()
 
-        delay(1000L) // Simulate database delay
-
-        val currentDateTime = LocalDateTime.now().second
-        if (currentDateTime % 2 == 1) {
-            return Either.success(
-                FunnyJokeEntity(
-                    id = 1,
-                    joke_text = "Why did the duck cross the road? To get to the other side! :)",
-                    duck_image = "https://random-d.uk/api/333.jpg"
+            if (jokesCount == 0) {
+                return Either.fail(
+                    ErrorResponse(
+                        errorNumber = 6000,
+                        errorMessage = "No saved jokes found.",
+                        errorCause = "Save something first to get saved jokes."
+                    )
                 )
-            )
-        }else{
-            return Either.fail(
+            }
+
+            // Получаем случайную сохраненную шутку
+            val savedJoke = funnyJokeDao.getRandomJoke()
+
+            if (savedJoke != null) {
+                Either.success(savedJoke.toDomainEntity())
+            } else {
+                Either.fail(
+                    ErrorResponse(
+                        errorNumber = 6000,
+                        errorMessage = "No saved jokes found.",
+                        errorCause = "Database error."
+                    )
+                )
+            }
+        } catch (exception: Exception) {
+            Log.e("FunnyJokeRepository", "Error fetching saved joke", exception)
+            Either.fail(
                 ErrorResponse(
                     errorNumber = 600,
-                    errorMessage = "No saved jokes found ): \r\nSave something first to get saved jokes",//Failed to fetch saved joke. Please try again.
-                    errorCause = "Database error."
+                    errorMessage = "Failed to fetch saved joke. Please try again.",
+                    errorCause = exception.message ?: "Database error."
                 )
             )
         }
-
     }
 
     override suspend fun SaveJoke(funnyJokeEntity: FunnyJokeEntity): Either<ErrorResponse, FunnyJokeEntity> {
-        //TODO: Implement actual database call to save the provided joke with duck image to local storage (Room database)
+        return try {
+            val roomEntity = funnyJokeEntity.toRoomEntity()
+            val insertedId = funnyJokeDao.insertJoke(roomEntity)
 
-        delay(800L) // Simulate database delay
-
-        val currentDateTime = LocalDateTime.now().second
-        if (currentDateTime % 2 == 1) {
-            return Either.success(
-                FunnyJokeEntity(
-                    id = 1,
-                    joke_text = "Why did the duck cross the road? To get to the other side! :)",
-                    duck_image = "https://random-d.uk/api/52.gif"
-                )
-            )
-        }else{
-            return Either.fail(
+            // Возвращаем сохраненную сущность с обновленным ID
+            val savedEntity = funnyJokeEntity.copy(id = insertedId.toInt())
+            Either.success(savedEntity)
+        } catch (exception: Exception) {
+            Log.e("FunnyJokeRepository", "Error saving joke", exception)
+            Either.fail(
                 ErrorResponse(
-                    errorNumber = 123,
+                    errorNumber = 500,
                     errorMessage = "Failed to save joke. Please try again.",
-                    errorCause = "Database error."
+                    errorCause = exception.message ?: "Database error."
                 )
             )
         }
