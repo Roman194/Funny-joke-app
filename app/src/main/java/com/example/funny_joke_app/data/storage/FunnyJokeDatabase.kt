@@ -1,23 +1,38 @@
 package com.example.funny_joke_app.data.storage
 
 import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class FunnyJokeDatabase @Inject constructor(
-    private val jokeStorage: JokeStorage
-) {
-    suspend fun insertJoke(joke: FunnyJokeEntity): Long {
-        return jokeStorage.insertJoke(joke)
-    }
+@Database(
+    entities = [FunnyJokeEntity::class],
+    version = 1,
+    exportSchema = false
+)
+abstract class FunnyJokeDatabase : RoomDatabase() {
 
-    suspend fun getRandomJoke(): FunnyJokeEntity? {
-        return jokeStorage.getRandomJoke()
-    }
+    abstract fun funnyJokeDao(): FunnyJokeDao
 
-    suspend fun getJokesCount(): Int {
-        return jokeStorage.getJokesCount()
+    companion object {
+        private const val DATABASE_NAME = "funny_jokes_database"
+
+        @Volatile
+        private var INSTANCE: FunnyJokeDatabase? = null
+
+        fun getInstance(context: Context): FunnyJokeDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    FunnyJokeDatabase::class.java,
+                    DATABASE_NAME
+                ).build()
+                INSTANCE = instance
+                instance
+            }
+        }
     }
 }
+
+

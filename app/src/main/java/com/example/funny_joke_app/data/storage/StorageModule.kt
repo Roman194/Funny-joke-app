@@ -1,7 +1,6 @@
 package com.example.funny_joke_app.data.storage
 
 import android.content.Context
-import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -15,32 +14,18 @@ object StorageModule {
 
     @Provides
     @Singleton
-    fun provideGson(): Gson {
-        return Gson()
-    }
-
-    @Provides
-    @Singleton
-    fun provideJokeStorage(
-        @ApplicationContext context: Context,
-        gson: Gson
-    ): JokeStorage {
-        return JokeStorage(context, gson)
+    fun provideFunnyJokeDatabase(
+        @ApplicationContext context: Context
+    ): FunnyJokeDatabase {
+        return FunnyJokeDatabase.getInstance(context)
     }
 
     @Provides
     @Singleton
     fun provideFunnyJokeDao(
-        storage: JokeStorage
+        database: FunnyJokeDatabase
     ): FunnyJokeDao {
-        return FunnyJokeDao(storage)
-    }
-
-    @Provides
-    @Singleton
-    fun provideFunnyJokeDatabase(
-        jokeStorage: JokeStorage
-    ): FunnyJokeDatabase {
-        return FunnyJokeDatabase(jokeStorage)
+        return database.funnyJokeDao()
     }
 }
+
