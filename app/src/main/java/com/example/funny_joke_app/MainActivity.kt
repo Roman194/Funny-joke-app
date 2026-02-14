@@ -22,13 +22,10 @@ import com.example.funny_joke_app.data.FunnyJokeRepositoryImpl
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-//GigaCode 3rd prompt 2nd attempt
+//GigaCode 3rd prompt 3rd attempt
 /**
- * Подправь везде в проекте название используемой таблицы в БД (допустим на funny_jokes), так как
- * оно в различных местах разнится.
- * Ещё выдели все файлы, связанные с Dependecy Injection в отдельную папку (DI) и удали лишние
- * папки: funnyjokeapp и entity.
- * Также создай файл с application приложения, который нужен для Dagger Hilt
+ * Ты так и не перенёс NetworkModule в папку DI. Его в принципе больше нет в проекте. Восстанови его.
+ * Также удали папку entity и сделай так, чтобы название таблицы БД везде соответсвовало DATABASE_NAME
  *
  */
 @AndroidEntryPoint

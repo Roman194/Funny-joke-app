@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.funny_joke_app.models.FunnyJokeUI
 
-@Entity(tableName = "funny_jokes")
+@Entity(tableName = FunnyJokeDatabase.DATABASE_NAME)
 
 data class FunnyJokeEntity(
     @PrimaryKey(autoGenerate = true)
