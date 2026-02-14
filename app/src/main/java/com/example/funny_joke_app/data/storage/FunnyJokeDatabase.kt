@@ -8,7 +8,7 @@ import com.example.funny_joke_app.models.data.FunnyJokeEntity
 
 @Database(
     entities = [FunnyJokeEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class FunnyJokeDatabase : RoomDatabase() {

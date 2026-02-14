@@ -3,15 +3,12 @@ package com.example.funny_joke_app
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 
-//GitHub Copilot 3rd prompt 1st attempt
+//GitHub Copilot 3rd prompt 3rd attempt
 /**
- * Хорошо, приложение запустилось! Но есть проблемы с получением данных из Joke API. Дело в том,
- * что в query нужно встраивать api-key, а не api_key.
- * Также я не очень понимаю зачем ты добавил в аргументы FunnyJokeRepositoryImpl context. Он не
- * используется, может быть его можно удалить?
- * Ещё перенеси пожалуйста все data-классы в отдельные файлы в папке models\data и рассмотри
- * FunnyJokeRoomEntity или FunnyJokeEntity и оставь в проекте только один из них. Не забудь
- * переписать код, зависящий от удаляемого data-класса на другой
+ * Есть следующая проблема работы с Room:
+ * Room cannot verify the data integrity. Looks like you've changed schema but forgot to update the
+ * version number. You can simply fix this by increasing the version number. Expected identity hash:
+ * 1d4785a6fef7c42ba9c7fba12daae637, found: d39783490195dbc38cd5d009348b9e21
  */
 
 @HiltAndroidApp
