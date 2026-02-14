@@ -22,7 +22,15 @@ import com.example.funny_joke_app.data.FunnyJokeRepositoryImpl
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-//GigaCode 3rd prompt 1st attempt
+//GigaCode 3rd prompt 2nd attempt
+/**
+ * Подправь везде в проекте название используемой таблицы в БД (допустим на funny_jokes), так как
+ * оно в различных местах разнится.
+ * Ещё выдели все файлы, связанные с Dependecy Injection в отдельную папку (DI) и удали лишние
+ * папки: funnyjokeapp и entity.
+ * Также создай файл с application приложения, который нужен для Dagger Hilt
+ *
+ */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @Inject
