@@ -7,6 +7,11 @@ import com.example.funny_joke_app.models.data.FunnyJokeEntity
 import kotlinx.coroutines.delay
 import java.time.LocalDateTime
 
+//Qodo GPT 3rd prompt 1st attempt
+/**
+ * Не могу протестировать, так как Qodo не даёт возможность создать новый чат, а истории в этом проекте нет.
+ * Созданный чат для тестирования не имеет доступа к созданию/редактированию файлов
+ */
 class FunnyJokeRepositoryImpl(): FunnyJokeRepository {
     override suspend fun GetNewJoke(): Either<ErrorResponse, FunnyJokeDTO> {
         //TODO: Implement actual network call to fetch a new joke from an API (https://api.humorapi.com/jokes/random). Don't
