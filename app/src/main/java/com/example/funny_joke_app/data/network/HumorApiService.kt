@@ -7,7 +7,8 @@ interface HumorApiService {
 
     @GET("jokes/random")
     suspend fun getRandomJoke(
-        @Query("api-key") apiKey: String
+        @Query("api-key") apiKey: String,
+        @Query("category") category: String = "dad-jokes"
     ): HumorApiResponse
 
     companion object {

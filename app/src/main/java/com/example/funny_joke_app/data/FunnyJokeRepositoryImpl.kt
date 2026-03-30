@@ -11,7 +11,12 @@ import com.example.funny_joke_app.models.data.FunnyJokeEntity
 import javax.inject.Inject
 import javax.inject.Singleton
 
-//Cline 3rd prompt 1st attempt
+//Cline 3rd prompt 2nd attempt
+/**
+ * Приложение запускается, но не работает ни работа с интернетом, ни работа с БД. В первом случае
+ * говорит, что потерян обязательный параметр "category". Во втором заявляется о необходимости
+ * миграции на 2-ю версию БД
+ */
 @Singleton
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
