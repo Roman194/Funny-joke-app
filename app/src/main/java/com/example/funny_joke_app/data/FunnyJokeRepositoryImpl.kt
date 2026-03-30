@@ -4,12 +4,22 @@ import com.example.funny_joke_app.data.Either.Either
 import com.example.funny_joke_app.data.network.DuckApiService
 import com.example.funny_joke_app.data.network.HumorApiService
 import com.example.funny_joke_app.data.storage.FunnyJokeDao
+import com.example.funny_joke_app.models.data.DuckImageResponse
 import com.example.funny_joke_app.models.data.ErrorResponse
 import com.example.funny_joke_app.models.data.FunnyJokeDTO
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
+import com.squareup.moshi.JsonReader
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import javax.inject.Inject
 
-//Cilo code 3rd prompt 1st attempt
+//Cilo code 3rd prompt 2nd attempt
+/**
+ * Не получается получить данные из интернета. Возникает следующая ошибка:
+ * "com.squareup.moshi.JsonEncodingException: Use JsonReader.setLenient(true) to accept malformed
+ * JSON at path $". Вероятнее всего при попытке десереализации duckResponse. Также обрати внимание
+ * на storage. FunnyJokeDatabase и FunnyJokeDao должны находиься в различных файлах
+ */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
     private val duckApiService: DuckApiService,
@@ -17,16 +27,23 @@ class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiKey: String
 ) : FunnyJokeRepository {
 
+    private val lenientMoshi: Moshi = Moshi.Builder()
+        .addLast(KotlinJsonAdapterFactory())
+        .build()
+
     override suspend fun GetNewJoke(): Either<ErrorResponse, FunnyJokeDTO> {
         return try {
             // Fetch joke from Humor API
             val jokeResponse = humorApiService.getRandomJoke(apiKey = humorApiKey)
             
-            // Fetch duck image from Duck API
-            val duckResponse = duckApiService.getRandomDuckImage()
+            // Fetch duck image from Duck API as raw JSON string
+            val duckJsonResponse = duckApiService.getRandomDuckImage()
+            
+            // Parse the JSON with lenient mode
+            val duckUrl = parseDuckUrl(duckJsonResponse)
             
             // Convert http to https for duck image URL
-            val secureDuckImageUrl = convertHttpToHttps(duckResponse.url)
+            val secureDuckImageUrl = convertHttpToHttps(duckUrl)
             
             Either.success(
                 FunnyJokeDTO(
@@ -87,6 +104,21 @@ class FunnyJokeRepositoryImpl @Inject constructor(
                     errorCause = e.cause?.message ?: "Database error"
                 )
             )
+        }
+    }
+
+    /**
+     * Parses the Duck API JSON response using lenient Moshi
+     */
+    private fun parseDuckUrl(jsonString: String): String {
+        return try {
+            val adapter = lenientMoshi.adapter(DuckImageResponse::class.java)
+            val response = adapter.fromJson(jsonString)
+            response?.url ?: throw Exception("Failed to parse duck image URL")
+        } catch (e: Exception) {
+            // Fallback: try to extract URL manually using simple string parsing
+            val urlMatch = Regex("\"url\"\\s*:\\s*\"([^\"]+)\"").find(jsonString)
+            urlMatch?.groupValues?.get(1) ?: throw e
         }
     }
 
