@@ -1,6 +1,8 @@
-package com.example.funny_joke_app.data.network
+package com.example.funny_joke_app.di
 
 import com.example.funny_joke_app.data.Either.EitherCallAdapterFactory
+import com.example.funny_joke_app.data.network.DuckApiService
+import com.example.funny_joke_app.data.network.HumorApiService
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module

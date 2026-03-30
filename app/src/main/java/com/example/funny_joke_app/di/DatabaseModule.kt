@@ -1,7 +1,9 @@
-package com.example.funny_joke_app.data.storage
+package com.example.funny_joke_app.di
 
 import android.content.Context
 import androidx.room.Room
+import com.example.funny_joke_app.data.storage.FunnyJokeDao
+import com.example.funny_joke_app.data.storage.FunnyJokeDatabase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -11,7 +13,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object StorageModule {
+object DatabaseModule {
 
     @Provides
     @Singleton

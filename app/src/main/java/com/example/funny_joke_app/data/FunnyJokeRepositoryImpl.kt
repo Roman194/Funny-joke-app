@@ -14,7 +14,11 @@ import kotlinx.coroutines.withContext
 import retrofit2.await
 import javax.inject.Inject
 
-//Amazon q 3rd prompt 1st attempt
+//Amazon q 3rd prompt 2nd attempt
+/**
+ * Возникает следующая ошибка сборки: hiltJavaCompileDebug - Could not find class file for
+ * 'com.example.funny_joke_app.FunnyJokeApplication'.
+ */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
     private val duckApiService: DuckApiService,
