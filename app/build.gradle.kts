@@ -48,6 +48,9 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.converter.scalars)
 
+    //OkHttp
+    implementation(libs.okhttp.logging)
+
     //Coil
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
