@@ -26,7 +26,8 @@ object StorageModule {
             context,
             FunnyJokeDatabase::class.java,
             DATABASE_NAME
-        ).build()
+        ).fallbackToDestructiveMigration(true)
+            .build()
     }
 
     @Provides

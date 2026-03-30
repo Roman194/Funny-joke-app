@@ -14,7 +14,14 @@ import retrofit2.Response
 import javax.inject.Inject
 import javax.inject.Singleton
 
-//Qoder 3rd prompt 1st attempt
+//Qoder 3rd prompt 2nd attempt
+/**
+ * Код запускается, но любая попытка взаимодействия с БД заканчивается следующей ошибкой:
+ * "java.lang.IllegalStateException: Room cannot verify the data integrity. Looks like you've
+ * changed schema but forgot to update the version number. You can simply fix this by increasing the
+ * version number. Expected identity hash: cc43a97e05595b13e10cf8e0c2bc5441, found:
+ * 7e51b38e74dec6241d04f5a46b83b8fa"
+ */
 @Singleton
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
