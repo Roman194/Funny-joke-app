@@ -1,93 +1,228 @@
 package com.example.funny_joke_app.data
 
+import com.example.funny_joke_app.BuildConfig
 import com.example.funny_joke_app.data.Either.Either
+import com.example.funny_joke_app.data.network.DuckApiService
+import com.example.funny_joke_app.data.network.HumorApiService
+import com.example.funny_joke_app.data.storage.FunnyJokeDao
 import com.example.funny_joke_app.models.data.ErrorResponse
 import com.example.funny_joke_app.models.data.FunnyJokeDTO
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
-import kotlinx.coroutines.delay
-import java.time.LocalDateTime
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import javax.inject.Inject
+import kotlin.coroutines.resume
 
-class FunnyJokeRepositoryImpl(): FunnyJokeRepository {
+//Sweep 3rd prompt 1st attempt
+class FunnyJokeRepositoryImpl @Inject constructor(
+    private val humorApiService: HumorApiService,
+    private val duckApiService: DuckApiService,
+    private val funnyJokeDao: FunnyJokeDao
+) : FunnyJokeRepository {
+
     override suspend fun GetNewJoke(): Either<ErrorResponse, FunnyJokeDTO> {
-        //TODO: Implement actual network call to fetch a new joke from an API (https://api.humorapi.com/jokes/random). Don't
-        // forget to include the required API key in the request query parameters for authentication (BuildConfig.HUMOR_API_KEY)
+        return withContext(Dispatchers.IO) {
+            // Fetch joke from Humor API
+            val jokeResult = fetchJokeFromApi()
 
-        //TODO: Implement actual network call to fetch a new duck image from an API (https://random-d.uk/api/random or https://random-d.uk/api/randomimg)
-        // and include the image URL in the returned FunnyJokeDTO
+            when (jokeResult) {
+                is Either.Fail -> jokeResult
+                is Either.Success -> {
+                    // Fetch duck image from Duck API
+                    val duckResult = fetchDuckImageFromApi()
 
-        delay(1000L); // Simulate network delay
-        val currentDateTime = LocalDateTime.now().second
-        if (currentDateTime % 2 == 1){
-            return Either.success(
-                FunnyJokeDTO(
-                    currentJoke = "Why did the duck cross the road? To get to the other side!",
-                    currentDuckImage = "https://kartinki.pics/uploads/posts/2022-03/1646974026_3-kartinkin-net-p-kartinki-dedpula-3.jpg"
-                )
-            )
+                    when (duckResult) {
+                        is Either.Fail -> duckResult
+                        is Either.Success -> {
+                            // Convert http to https for duck image URL
+                            val secureImageUrl = convertHttpToHttps(duckResult.value)
 
-
-        } else{
-               return Either.fail(
-                     ErrorResponse(
-                         errorNumber = 456789 ,
-                         errorMessage = "Failed to fetch joke. Please try again.",
-                         errorCause = "Network error or server issue."
-                     )
-               )
+                            Either.success(
+                                FunnyJokeDTO(
+                                    currentJoke = jokeResult.value,
+                                    currentDuckImage = secureImageUrl
+                                )
+                            )
+                        }
+                    }
+                }
+            }
         }
-
-
     }
 
     override suspend fun GetSavedJoke(): Either<ErrorResponse, FunnyJokeEntity> {
-        //TODO: Implement actual database call to fetch a random saved joke from local storage (Room database)
+        return withContext(Dispatchers.IO) {
+            try {
+                val savedJoke = funnyJokeDao.getRandomJoke()
 
-        delay(1000L) // Simulate database delay
-
-        val currentDateTime = LocalDateTime.now().second
-        if (currentDateTime % 2 == 1) {
-            return Either.success(
-                FunnyJokeEntity(
-                    id = 1,
-                    joke_text = "Why did the duck cross the road? To get to the other side! :)",
-                    duck_image = "https://random-d.uk/api/333.jpg"
+                if (savedJoke != null) {
+                    Either.success(savedJoke)
+                } else {
+                    Either.fail(
+                        ErrorResponse(
+                            errorNumber = 6000,
+                            errorMessage = "No saved jokes found!\nSave some jokes first to view them here.",
+                            errorCause = "The local database is empty."
+                        )
+                    )
+                }
+            } catch (e: Exception) {
+                Either.fail(
+                    ErrorResponse(
+                        errorNumber = 6001,
+                        errorMessage = "Failed to fetch saved joke.",
+                        errorCause = e.message ?: "Unknown database error."
+                    )
                 )
-            )
-        }else{
-            return Either.fail(
-                ErrorResponse(
-                    errorNumber = 600,
-                    errorMessage = "No saved jokes found ): \r\nSave something first to get saved jokes",//Failed to fetch saved joke. Please try again.
-                    errorCause = "Database error."
-                )
-            )
+            }
         }
+
 
     }
 
     override suspend fun SaveJoke(funnyJokeEntity: FunnyJokeEntity): Either<ErrorResponse, FunnyJokeEntity> {
-        //TODO: Implement actual database call to save the provided joke with duck image to local storage (Room database)
+        return withContext(Dispatchers.IO) {
+            try {
+                val insertedId = funnyJokeDao.insertJoke(funnyJokeEntity)
 
-        delay(800L) // Simulate database delay
-
-        val currentDateTime = LocalDateTime.now().second
-        if (currentDateTime % 2 == 1) {
-            return Either.success(
-                FunnyJokeEntity(
-                    id = 1,
-                    joke_text = "Why did the duck cross the road? To get to the other side! :)",
-                    duck_image = "https://random-d.uk/api/52.gif"
+                Either.success(
+                    funnyJokeEntity.copy(id = insertedId.toInt())
                 )
-            )
-        }else{
-            return Either.fail(
-                ErrorResponse(
-                    errorNumber = 123,
-                    errorMessage = "Failed to save joke. Please try again.",
-                    errorCause = "Database error."
+            } catch (e: Exception) {
+                Either.fail(
+                    ErrorResponse(
+                        errorNumber = 6002,
+                        errorMessage = "Failed to save joke.",
+                        errorCause = e.message ?: "Unknown database error."
+                    )
                 )
-            )
+            }
         }
     }
 
+    /**
+     * Fetches a random joke from Humor API
+     * @return Either containing joke text or error
+     */
+    private suspend fun fetchJokeFromApi(): Either<ErrorResponse, String> {
+        return suspendCancellableCoroutine { continuation ->
+            val call = humorApiService.getRandomJoke(BuildConfig.HUMOR_API_KEY)
+
+            call.enqueue(object : Callback<Either<ErrorResponse, com.example.funny_joke_app.models.data.HumorJokeResponse>> {
+                override fun onResponse(
+                    call: Call<Either<ErrorResponse, com.example.funny_joke_app.models.data.HumorJokeResponse>>,
+                    response: Response<Either<ErrorResponse, com.example.funny_joke_app.models.data.HumorJokeResponse>>
+                ) {
+                    val result = response.body()
+                    if (result != null) {
+                        when (result) {
+                            is Either.Fail -> continuation.resume(Either.fail(result.value))
+                            is Either.Success -> continuation.resume(Either.success(result.value.joke))
+                        }
+                    } else {
+                        continuation.resume(
+                            Either.fail(
+                                ErrorResponse(
+                                    errorNumber = response.code(),
+                                    errorMessage = "Failed to fetch joke from server.",
+                                    errorCause = "Empty response body."
+                                )
+                            )
+                        )
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<Either<ErrorResponse, com.example.funny_joke_app.models.data.HumorJokeResponse>>,
+                    t: Throwable
+                ) {
+                    continuation.resume(
+                        Either.fail(
+                            ErrorResponse(
+                                errorNumber = 700,
+                                errorMessage = "Network error while fetching joke.",
+                                errorCause = t.message ?: "Unknown network error."
+                            )
+                        )
+                    )
+                }
+            })
+
+            continuation.invokeOnCancellation {
+                call.cancel()
+            }
+        }
+    }
+
+    /**
+     * Fetches a random duck image URL from Duck API
+     * @return Either containing image URL or error
+     */
+    private suspend fun fetchDuckImageFromApi(): Either<ErrorResponse, String> {
+        return suspendCancellableCoroutine { continuation ->
+            val call = duckApiService.getRandomDuckImage()
+
+            call.enqueue(object : Callback<Either<ErrorResponse, com.example.funny_joke_app.models.data.DuckImageResponse>> {
+                override fun onResponse(
+                    call: Call<Either<ErrorResponse, com.example.funny_joke_app.models.data.DuckImageResponse>>,
+                    response: Response<Either<ErrorResponse, com.example.funny_joke_app.models.data.DuckImageResponse>>
+                ) {
+                    val result = response.body()
+                    if (result != null) {
+                        when (result) {
+                            is Either.Fail -> continuation.resume(Either.fail(result.value))
+                            is Either.Success -> continuation.resume(Either.success(result.value.url))
+                        }
+                    } else {
+                        continuation.resume(
+                            Either.fail(
+                                ErrorResponse(
+                                    errorNumber = response.code(),
+                                    errorMessage = "Failed to fetch duck image from server.",
+                                    errorCause = "Empty response body."
+                                )
+                            )
+                        )
+                    }
+                }
+
+                override fun onFailure(
+                    call: Call<Either<ErrorResponse, com.example.funny_joke_app.models.data.DuckImageResponse>>,
+                    t: Throwable
+                ) {
+                    continuation.resume(
+                        Either.fail(
+                            ErrorResponse(
+                                errorNumber = 700,
+                                errorMessage = "Network error while fetching duck image.",
+                                errorCause = t.message ?: "Unknown network error."
+                            )
+                        )
+                    )
+                }
+            })
+
+            continuation.invokeOnCancellation {
+                call.cancel()
+            }
+        }
+    }
+
+    /**
+     * Converts HTTP URL to HTTPS for security
+     * Duck API may return http URLs which are not acceptable for this project
+     * @param url The original URL that may use http protocol
+     * @return URL with https protocol
+     */
+    private fun convertHttpToHttps(url: String): String {
+        return if (url.startsWith("http://")) {
+            url.replaceFirst("http://", "https://")
+        } else {
+            url
+        }
+    }
 }

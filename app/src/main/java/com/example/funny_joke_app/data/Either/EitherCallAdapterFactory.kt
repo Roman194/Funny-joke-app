@@ -8,7 +8,7 @@ import java.lang.reflect.ParameterizedType
 import java.lang.reflect.Type
 import com.example.funny_joke_app.models.data.ErrorResponse
 
-internal class EitherCallAdapterFactory : CallAdapter.Factory() {
+class EitherCallAdapterFactory : CallAdapter.Factory() {
 
     override fun get(
         returnType: Type,
