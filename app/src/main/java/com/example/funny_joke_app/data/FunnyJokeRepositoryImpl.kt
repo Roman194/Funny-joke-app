@@ -11,12 +11,13 @@ import com.example.funny_joke_app.BuildConfig
 import javax.inject.Inject
 import javax.inject.Singleton
 
-//Cascade 3rd prompt 2nd attempt
+//Cascade 3rd prompt 3rd attempt
 /**
- * Не работает получение данных из интернета. Возникает 404-я ошибка при попытке получить изображение
- * утки. Исправь это пожалуйста. Также хочу обратить внимание, что все data-классы должны находиться
- * в папке models/data. Перенеси все data-классы в эту директорию
+ * Всё ещё возникает 404-я ошибка. Дело в неправильном URL. Написанный тобой код формирует следующий
+ * URL: https://random-d.uk/random , а требуется спарсить данные по следующему URL:
+ * https://random-d.uk/api/random
  */
+
 @Singleton
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val apiClient: ApiClient,
