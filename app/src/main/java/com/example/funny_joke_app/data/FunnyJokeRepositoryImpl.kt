@@ -14,7 +14,11 @@ import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
 
-//Qodex 3rd prompt 1st attempt
+//Qodex 3rd prompt 2nd attempt
+/**
+ * Код не запускается. В Main Activity в Scaffold есть следующая ошибка: Content padding parameter
+ * it is not used
+ */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
     private val duckApiService: DuckApiService,
