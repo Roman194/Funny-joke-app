@@ -1,5 +1,7 @@
 package com.example.funny_joke_app.data.network
 
+import com.squareup.moshi.Json
+import com.squareup.moshi.JsonClass
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -16,9 +18,10 @@ interface HumorApiService {
     }
 }
 
+@JsonClass(generateAdapter = true)
 data class HumorApiResponse(
-    val id: Int,
-    val joke: String,
-    val category: String,
-    val lang: String
+    @Json(name = "id") val id: Int? = null,
+    @Json(name = "joke") val joke: String? = null,
+    @Json(name = "category") val category: String? = null,
+    @Json(name = "lang") val lang: String? = null
 )

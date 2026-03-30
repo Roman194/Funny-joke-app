@@ -11,11 +11,10 @@ import com.example.funny_joke_app.models.data.FunnyJokeEntity
 import javax.inject.Inject
 import javax.inject.Singleton
 
-//Cline 3rd prompt 2nd attempt
+//Cline 3rd prompt 3rd attempt
 /**
- * Приложение запускается, но не работает ни работа с интернетом, ни работа с БД. В первом случае
- * говорит, что потерян обязательный параметр "category". Во втором заявляется о необходимости
- * миграции на 2-ю версию БД
+ * Работа с API всё ещё не происходит должным образом. Возникает следующая ошибка.
+ * "com.squareup.moshi.JsonDataException: Required value 'category' missing at $"
  */
 @Singleton
 class FunnyJokeRepositoryImpl @Inject constructor(
@@ -42,15 +41,39 @@ class FunnyJokeRepositoryImpl @Inject constructor(
                 apiKey = BuildConfig.HUMOR_API_KEY
             )
 
+            // Validate joke response
+            val jokeText = humorResponse.joke
+            if (jokeText.isNullOrBlank()) {
+                return Either.fail(
+                    ErrorResponse(
+                        errorNumber = 701,
+                        errorMessage = "Received empty joke from API",
+                        errorCause = "API returned empty joke"
+                    )
+                )
+            }
+
             // Fetch duck image from Duck API
             val duckResponse = duckApiService.getRandomDuckImageUrl()
 
+            // Validate duck response
+            val duckImageUrl = duckResponse.url
+            if (duckImageUrl.isNullOrBlank()) {
+                return Either.fail(
+                    ErrorResponse(
+                        errorNumber = 702,
+                        errorMessage = "Failed to get duck image: ${duckResponse.message ?: "Unknown error"}",
+                        errorCause = "Duck API returned empty URL"
+                    )
+                )
+            }
+
             // Convert duck image URL from HTTP to HTTPS
-            val secureDuckImageUrl = convertToHttps(duckResponse.url)
+            val secureDuckImageUrl = convertToHttps(duckImageUrl)
 
             Either.success(
                 FunnyJokeDTO(
-                    currentJoke = humorResponse.joke,
+                    currentJoke = jokeText,
                     currentDuckImage = secureDuckImageUrl
                 )
             )
