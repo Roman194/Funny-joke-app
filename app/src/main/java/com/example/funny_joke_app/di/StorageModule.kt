@@ -23,6 +23,7 @@ object StorageModule {
         @ApplicationContext context: Context
     ): FunnyJokeDatabase =
         Room.databaseBuilder(context, FunnyJokeDatabase::class.java, DATABASE_NAME)
+            .fallbackToDestructiveMigration()
             .build()
 
     @Provides

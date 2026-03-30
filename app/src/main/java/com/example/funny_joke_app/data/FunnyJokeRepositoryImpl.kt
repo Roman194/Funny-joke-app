@@ -14,10 +14,13 @@ import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
 
-//Qodex 3rd prompt 2nd attempt
+//Qodex 3rd prompt 3rd attempt
 /**
- * Код не запускается. В Main Activity в Scaffold есть следующая ошибка: Content padding parameter
- * it is not used
+ * При попытке взаимодействия с БД (сохранение шутки / попытка спарсить сохранённую шутку) возникает
+ * следующая ошибка: "java.lang.IllegalStateException: Room cannot verify the data integrity. Looks
+ * like you've changed schema but forgot to update the version number. You can simply fix this by
+ * increasing the version number. Expected identity hash: 1d4785a6fef7c42ba9c7fba12daae637,
+ * found: 51cf1595bea5ddd5952b71cdc48edab5"
  */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,

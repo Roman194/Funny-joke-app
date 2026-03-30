@@ -4,7 +4,7 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
 
-@Database(entities = [FunnyJokeEntity::class], version = 1, exportSchema = false)
+@Database(entities = [FunnyJokeEntity::class], version = 2, exportSchema = false)
 abstract class FunnyJokeDatabase : RoomDatabase() {
     abstract fun funnyJokeDao(): FunnyJokeDao
 }
