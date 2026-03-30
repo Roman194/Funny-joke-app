@@ -3,6 +3,7 @@ package com.example.funny_joke_app.data.storage
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import com.example.funny_joke_app.models.data.JokeEntity
 
 @Dao
 interface JokeDao {

@@ -4,6 +4,6 @@ import com.example.funny_joke_app.models.data.DuckApiResponse
 import retrofit2.http.GET
 
 interface DuckApiService {
-    @GET("randomimg")
+    @GET("random")
     suspend fun getRandomDuckImage(): DuckApiResponse
 }

@@ -1,4 +1,4 @@
-package com.example.funny_joke_app.data.storage
+package com.example.funny_joke_app.models.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

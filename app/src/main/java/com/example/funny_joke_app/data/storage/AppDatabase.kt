@@ -4,6 +4,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import android.content.Context
+import com.example.funny_joke_app.models.data.JokeEntity
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

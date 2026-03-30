@@ -6,12 +6,17 @@ import com.example.funny_joke_app.models.data.FunnyJokeDTO
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
 import com.example.funny_joke_app.data.network.ApiClient
 import com.example.funny_joke_app.data.storage.JokeDao
-import com.example.funny_joke_app.data.storage.JokeEntity as StorageJokeEntity
+import com.example.funny_joke_app.models.data.JokeEntity as StorageJokeEntity
 import com.example.funny_joke_app.BuildConfig
 import javax.inject.Inject
 import javax.inject.Singleton
 
-//Cascade 3rd prompt 1st attempt
+//Cascade 3rd prompt 2nd attempt
+/**
+ * Не работает получение данных из интернета. Возникает 404-я ошибка при попытке получить изображение
+ * утки. Исправь это пожалуйста. Также хочу обратить внимание, что все data-классы должны находиться
+ * в папке models/data. Перенеси все data-классы в эту директорию
+ */
 @Singleton
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val apiClient: ApiClient,
