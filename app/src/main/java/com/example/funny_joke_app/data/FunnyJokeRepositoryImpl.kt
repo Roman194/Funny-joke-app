@@ -17,7 +17,15 @@ import retrofit2.Response
 import javax.inject.Inject
 import kotlin.coroutines.resume
 
-//Sweep 3rd prompt 1st attempt
+//Sweep 3rd prompt 2nd attempt
+/**
+ * Не могу собрать проект. Возникает следующая ошибка: An exception occurred applying plugin request
+ * [id: 'org.jetbrains.kotlin.android', version: '2.0.21']
+ * > Failed to apply plugin 'org.jetbrains.kotlin.android'.
+ *    > Cannot add extension with name 'kotlin', as there is an extension already registered with
+ *    that name.
+ * Этот плагин точно нужно подключить в проект или для чего ты его добавил?
+ */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
     private val duckApiService: DuckApiService,
