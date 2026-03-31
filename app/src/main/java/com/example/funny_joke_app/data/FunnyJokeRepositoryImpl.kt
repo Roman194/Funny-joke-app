@@ -4,21 +4,15 @@ import com.example.funny_joke_app.data.Either.Either
 import com.example.funny_joke_app.data.network.DuckApiService
 import com.example.funny_joke_app.data.network.HumorApiService
 import com.example.funny_joke_app.data.storage.FunnyJokeDao
-import com.example.funny_joke_app.models.data.DuckImageResponse
 import com.example.funny_joke_app.models.data.ErrorResponse
 import com.example.funny_joke_app.models.data.FunnyJokeDTO
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
-import com.squareup.moshi.JsonReader
-import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import javax.inject.Inject
 
-//Cilo code 3rd prompt 2nd attempt
+//Cilo code 3rd prompt 3rd attempt
 /**
- * Не получается получить данные из интернета. Возникает следующая ошибка:
  * "com.squareup.moshi.JsonEncodingException: Use JsonReader.setLenient(true) to accept malformed
- * JSON at path $". Вероятнее всего при попытке десереализации duckResponse. Также обрати внимание
- * на storage. FunnyJokeDatabase и FunnyJokeDao должны находиься в различных файлах
+ * JSON at path $"
  */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
@@ -27,27 +21,26 @@ class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiKey: String
 ) : FunnyJokeRepository {
 
-    private val lenientMoshi: Moshi = Moshi.Builder()
-        .addLast(KotlinJsonAdapterFactory())
-        .build()
-
     override suspend fun GetNewJoke(): Either<ErrorResponse, FunnyJokeDTO> {
         return try {
-            // Fetch joke from Humor API
-            val jokeResponse = humorApiService.getRandomJoke(apiKey = humorApiKey)
+            // Fetch joke from Humor API as raw JSON string
+            val jokeJsonResponse = humorApiService.getRandomJoke(apiKey = humorApiKey)
+            
+            // Parse the joke text from JSON
+            val jokeText = extractJokeText(jokeJsonResponse)
             
             // Fetch duck image from Duck API as raw JSON string
             val duckJsonResponse = duckApiService.getRandomDuckImage()
             
-            // Parse the JSON with lenient mode
-            val duckUrl = parseDuckUrl(duckJsonResponse)
+            // Parse the duck URL from JSON
+            val duckUrl = extractDuckUrl(duckJsonResponse)
             
             // Convert http to https for duck image URL
             val secureDuckImageUrl = convertHttpToHttps(duckUrl)
             
             Either.success(
                 FunnyJokeDTO(
-                    currentJoke = jokeResponse.joke,
+                    currentJoke = jokeText,
                     currentDuckImage = secureDuckImageUrl
                 )
             )
@@ -108,18 +101,39 @@ class FunnyJokeRepositoryImpl @Inject constructor(
     }
 
     /**
-     * Parses the Duck API JSON response using lenient Moshi
+     * Extracts the joke text from Humor API JSON response
+     * Expected format: {"id":123,"joke":"text","category":"..."}
      */
-    private fun parseDuckUrl(jsonString: String): String {
-        return try {
-            val adapter = lenientMoshi.adapter(DuckImageResponse::class.java)
-            val response = adapter.fromJson(jsonString)
-            response?.url ?: throw Exception("Failed to parse duck image URL")
-        } catch (e: Exception) {
-            // Fallback: try to extract URL manually using simple string parsing
-            val urlMatch = Regex("\"url\"\\s*:\\s*\"([^\"]+)\"").find(jsonString)
-            urlMatch?.groupValues?.get(1) ?: throw e
+    private fun extractJokeText(jsonString: String): String {
+        // Try to extract "joke" field using regex
+        val jokePattern = Regex(""""joke"\s*:\s*"((?:[^"\\]|\\.)*)"""")
+        val match = jokePattern.find(jsonString)
+        
+        if (match != null) {
+            // Unescape the string (handle common escape sequences)
+            return match.groupValues[1]
+                .replace("\\\"", "\"")
+                .replace("\\n", "\n")
+                .replace("\\r", "\r")
+                .replace("\\t", "\t")
         }
+        
+        throw Exception("Failed to extract joke text from response")
+    }
+
+    /**
+     * Extracts the duck image URL from Duck API JSON response
+     * Expected format: {"url":"http://...","message":"...","status":200}
+     */
+    private fun extractDuckUrl(jsonString: String): String {
+        val urlPattern = Regex(""""url"\s*:\s*"([^"]+)"""")
+        val match = urlPattern.find(jsonString)
+        
+        if (match != null) {
+            return match.groupValues[1]
+        }
+        
+        throw Exception("Failed to extract duck URL from response")
     }
 
     /**
