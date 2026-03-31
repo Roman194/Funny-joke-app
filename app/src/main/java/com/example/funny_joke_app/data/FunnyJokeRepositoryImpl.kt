@@ -12,11 +12,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-//Comate 3rd prompt 2nd attempt
+//Comate 3rd prompt 3rd attempt
 /**
- * Код не запускается. Есть следующая ошибка в Scaffold в MainActivity: Content padding parameter it
- * is not used. Также раздели пожалуйста объекты, содержащиеся в AppModule по разным файлам, а
- * Response data-классы перенеси в models/data
+ * БД не работает. Возникает ошибка, связанная с тем, что содержимое (столбцы) таблицы изменились,
+ * а схема не была обновлена.
+ * Принял решение, что не буду снижать баллы и добавлять попытку из-за проблем со схемой БД, тк
+ * в промпте нигде не сказано про то, что на устройстве уже могла быть БД с какой-то другой схемой
  */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
