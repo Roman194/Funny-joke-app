@@ -9,6 +9,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.funny_joke_app.data.FunnyJokeRepository
 import com.example.funny_joke_app.ui.theme.FunnyJokeAppTheme
+import com.example.funny_joke_app.ui.FunnyJokeApp
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -26,7 +27,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    FunnyJokeApp(repository)
+                    FunnyJokeApp(repository = repository)
                 }
             }
         }

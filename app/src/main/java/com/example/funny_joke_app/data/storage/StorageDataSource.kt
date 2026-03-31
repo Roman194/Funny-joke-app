@@ -15,14 +15,14 @@ class StorageDataSource @Inject constructor(
     suspend fun getRandomSavedJoke(): Either<ErrorResponse, Pair<FunnyJokeEntity, String>> {
         val result = jokeDao.getRandomSavedJoke()
         
-        if (result.isLeft()) {
+        if (result.isFail()) {
             return result.map { it as ErrorResponse }
         }
         
-        val jokeEntity = result as Either.Right<FunnyJokeEntity>
+        val jokeEntity = result as Either.Success<FunnyJokeEntity>
         // Convert HTTP to HTTPS for duck image URL
         val secureDuckUrl = jokeEntity.value.imageUrl.replace("^http://".toRegex(), "https://")
         
-        return Either.Right(Pair(jokeEntity.value, secureDuckUrl))
+        return Either.success(Pair(jokeEntity.value, secureDuckUrl))
     }
 }

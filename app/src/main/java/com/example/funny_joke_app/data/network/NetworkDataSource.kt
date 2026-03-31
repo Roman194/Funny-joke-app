@@ -11,23 +11,23 @@ class NetworkDataSource @Inject constructor(
     private val duckApiService: DuckApiService
 ) {
     suspend fun fetchRandomJoke(): Either<ErrorResponse, Pair<FunnyJokeDTO, String>> {
-        val jokeResult = humorApiService.getRandomJoke(mapOf("apiKey" to BuildConfig.HUMOR_API_KEY))
+        val jokeResult = humorApiService.getRandomJoke(mapOf("api-key" to BuildConfig.HUMOR_API_KEY))
         
-        if (jokeResult.isLeft()) {
+        if (jokeResult.isFail()) {
             return jokeResult.map { it as ErrorResponse }
         }
         
         val duckResult = duckApiService.getRandomDuckImage()
-        if (duckResult.isLeft()) {
+        if (duckResult.isFail()) {
             return duckResult.map { it as ErrorResponse }
         }
         
-        val joke = jokeResult as Either.Right<FunnyJokeDTO>
-        val duckUrl = duckResult as Either.Right<String>
+        val joke = jokeResult as Either.Success<FunnyJokeDTO>
+        val duckUrl = duckResult as Either.Success<String>
         
         // Convert HTTP to HTTPS for duck image URL
         val secureDuckUrl = duckUrl.value.replace("^http://".toRegex(), "https://")
         
-        return Either.Right(Pair(joke.value, secureDuckUrl))
+        return Either.success(Pair(joke.value, secureDuckUrl))
     }
 }

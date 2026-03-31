@@ -10,6 +10,5 @@ import retrofit2.http.QueryMap
 
 interface HumorApiService {
     @GET("jokes/random")
-    @Headers("Authorization: Bearer $HUMOR_API_KEY")
     suspend fun getRandomJoke(@QueryMap params: Map<String, Any>): Either<ErrorResponse, FunnyJokeDTO>
 }
