@@ -8,7 +8,7 @@ data class FunnyJokeEntity(
     val duck_image: String
 )
 
-fun FunnyJokeEntity.ToUI() =
+fun FunnyJokeEntity.toUIModel() =
     FunnyJokeUI(
         jokeText = joke_text,
         duckImage = duck_image,

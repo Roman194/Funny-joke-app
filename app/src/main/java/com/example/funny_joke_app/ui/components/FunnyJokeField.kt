@@ -28,7 +28,7 @@ import com.example.funny_joke_app.models.FunnyJokeUI
 import com.example.funny_joke_app.ui.FunnyJokeAction
 
 @Composable
-fun FunnyJokeField(currentFunnyJoke: FunnyJokeUI, onAction: (FunnyJokeAction) -> Unit){
+fun FunnyJokeField(currentFunnyJoke: FunnyJokeUI, imageUrl: String, onAction: (FunnyJokeAction) -> Unit){
 
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val imageLoader = coil.ImageLoader.Builder(ctx)
@@ -37,7 +37,7 @@ fun FunnyJokeField(currentFunnyJoke: FunnyJokeUI, onAction: (FunnyJokeAction) ->
         }
         .build()
     val request = coil.request.ImageRequest.Builder(ctx)
-        .data(currentFunnyJoke.duckImage)
+        .data(imageUrl)
         .placeholder(R.drawable.duck_loading)
         .error(R.drawable.duck_load_error)
         .build()
@@ -77,7 +77,7 @@ fun FunnyJokeField(currentFunnyJoke: FunnyJokeUI, onAction: (FunnyJokeAction) ->
             Button(
                 onClick = {
                     onAction(
-                        FunnyJokeAction.OnSaveJoke(currentJoke = currentFunnyJoke)
+                        FunnyJokeAction.OnSaveJoke(currentJoke = currentFunnyJoke.copy(duckImage = imageUrl))
                     ) },
                 enabled = !currentFunnyJoke.isJokeFromStore
             ) {

@@ -7,7 +7,7 @@ data class FunnyJokeDTO(
     val currentDuckImage: String
 )
 
-fun FunnyJokeDTO.ToUI() =
+fun FunnyJokeDTO.toUIModel() =
     FunnyJokeUI(
         jokeText = currentJoke,
         duckImage = currentDuckImage,
