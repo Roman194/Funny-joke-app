@@ -10,7 +10,7 @@ import com.example.funny_joke_app.models.data.FunnyJokeDTO
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
 import javax.inject.Inject
 
-//Zencoder 3rd prompt 1st attempt preview
+//Zencoder 3rd prompt 1st attempt
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
     private val duckApiService: DuckApiService,
