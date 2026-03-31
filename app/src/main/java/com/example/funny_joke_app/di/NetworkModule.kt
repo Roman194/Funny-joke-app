@@ -1,17 +1,12 @@
 package com.example.funny_joke_app.di
 
-import android.content.Context
-import androidx.room.Room
 import com.example.funny_joke_app.data.network.DuckApiService
 import com.example.funny_joke_app.data.network.HumorApiService
-import com.example.funny_joke_app.data.storage.FunnyJokeDao
-import com.example.funny_joke_app.data.storage.FunnyJokeDatabase
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -81,26 +76,5 @@ object NetworkModule {
     @Singleton
     fun provideDuckApiService(@Named("duck") retrofit: Retrofit): DuckApiService {
         return retrofit.create(DuckApiService::class.java)
-    }
-}
-
-@Module
-@InstallIn(SingletonComponent::class)
-object DatabaseModule {
-
-    @Provides
-    @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): FunnyJokeDatabase {
-        return Room.databaseBuilder(
-            context,
-            FunnyJokeDatabase::class.java,
-            "funny_joke_database"
-        ).build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideFunnyJokeDao(database: FunnyJokeDatabase): FunnyJokeDao {
-        return database.funnyJokeDao()
     }
 }

@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -23,12 +24,13 @@ class MainActivity : ComponentActivity() {
 
                 val funnyJokeViewModel: FunnyJokeViewModel = viewModel()
 
-                Scaffold(modifier = Modifier.fillMaxSize()) {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     FunnyJokeScreen(
                         funnyJokeUiState = funnyJokeViewModel.funnyJokeUiState,
                         onAction = {
                             funnyJokeViewModel.onAction(it)
-                        }
+                        },
+                        modifier = Modifier.padding(innerPadding)
                     )
                 }
             }

@@ -1,4 +1,4 @@
-package com.example.funny_joke_app.data.network
+package com.example.funny_joke_app.models.data
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass

@@ -12,7 +12,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-//Comate 3rd prompt 1st attempt
+//Comate 3rd prompt 2nd attempt
+/**
+ * Код не запускается. Есть следующая ошибка в Scaffold в MainActivity: Content padding parameter it
+ * is not used. Также раздели пожалуйста объекты, содержащиеся в AppModule по разным файлам, а
+ * Response data-классы перенеси в models/data
+ */
 class FunnyJokeRepositoryImpl @Inject constructor(
     private val humorApiService: HumorApiService,
     private val duckApiService: DuckApiService,
