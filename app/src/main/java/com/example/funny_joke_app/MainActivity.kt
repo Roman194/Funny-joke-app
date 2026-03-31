@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -19,21 +20,19 @@ import com.example.funny_joke_app.ui.theme.Funny_Joke_AppTheme
 import kotlin.getValue
 import com.example.funny_joke_app.data.FunnyJokeRepository
 import com.example.funny_joke_app.data.FunnyJokeRepositoryImpl
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter", "ViewModelConstructorInComposable")
+
+    private val funnyJokeViewModel: FunnyJokeViewModel by viewModels()
+
+    @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             Funny_Joke_AppTheme {
-
-                val repository by lazy {
-                    FunnyJokeRepositoryImpl()
-                }
-
-                val funnyJokeViewModel = FunnyJokeViewModel(repository)
-
                 Scaffold(modifier = Modifier.fillMaxSize()) {
                     FunnyJokeScreen(
                         funnyJokeUiState = funnyJokeViewModel.funnyJokeUiState,
@@ -45,5 +44,4 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-}//BuildConfig.HUMOR_API_KEY
-//https://random-d.uk/api/randomimg
+}
