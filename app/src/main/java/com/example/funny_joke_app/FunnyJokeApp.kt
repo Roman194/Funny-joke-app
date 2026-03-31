@@ -8,10 +8,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.funny_joke_app.data.Either.Either
-import com.example.funny_joke_app.data.FunnyJokeRepository
+import com.example.funny_joke_app.data.Either
 import com.example.funny_joke_app.models.data.ErrorResponse
-import com.example.funny_joke_app.models.data.Either
 import com.example.funny_joke_app.models.data.FunnyJokeUI
 import com.example.funny_joke_app.ui.FunnyJokeAction
 import com.example.funny_joke_app.ui.screens.FunnyJokeError
@@ -22,23 +20,46 @@ import com.example.funny_joke_app.ui.screens.FunnyJokeSuccess
 fun FunnyJokeApp(repository: FunnyJokeRepository) {
     val viewModel = FunnyJokeViewModel(repository)
     
-    when {
-        viewModel.funnyJokeUiState.value.isLoading -> {
-            FunnyJokeLoading()
-        }
-        
-        viewModel.funnyJokeUiState.value.error != null -> {
-            val error = viewModel.funnyJokeUiState.value.error
-            if (error is Either.Left<ErrorResponse> && error.value.errorNumber == 600) {
+    when (viewModel.funnyJokeUiState) {
+        is FunnyJokeUiState.Error -> {
+            val error = viewModel.funnyJokeUiState.error
+            if (error is Either.Fail && error.value.errorNumber == 600) {
                 FunnyJokeError(error = error.value)
             } else {
                 FunnyJokeError(error = error?.value as? ErrorResponse)
             }
         }
         
-        else -> {
-            val joke = viewModel.funnyJokeUiState.value.joke
-            val imageUrl = viewModel.funnyJokeUiState.value.imageUrl
+        is FunnyJokeUiState.Success -> {
+            val joke = viewModel.funnyJokeUiState.joke
+            val imageUrl = viewModel.funnyJokeUiState.imageUrl
+import com.example.funny_joke_app.data.FunnyJokeRepository
+import com.example.funny_joke_app.models.data.ErrorResponse
+import com.example.funny_joke_app.models.data.FunnyJokeUI
+import com.example.funny_joke_app.ui.FunnyJokeAction
+import com.example.funny_joke_app.ui.screens.FunnyJokeError
+import com.example.funny_joke_app.ui.screens.FunnyJokeLoading
+import com.example.funny_joke_app.ui.screens.FunnyJokeSuccess
+import com.example.funny_joke_app.FunnyJokeViewModel
+import com.example.funny_joke_app.FunnyJokeUiState
+
+@Composable
+fun FunnyJokeApp(repository: FunnyJokeRepository) {
+    val viewModel = FunnyJokeViewModel(repository)
+    
+    when (viewModel.funnyJokeUiState) {
+        is FunnyJokeUiState.Error -> {
+            val error = viewModel.funnyJokeUiState.error
+            if (error is Either.Fail && error.value.errorNumber == 600) {
+                FunnyJokeError(error = error.value)
+            } else {
+                FunnyJokeError(error = error?.value as? ErrorResponse)
+            }
+        }
+        
+        is FunnyJokeUiState.Success -> {
+            val joke = viewModel.funnyJokeUiState.joke
+            val imageUrl = viewModel.funnyJokeUiState.imageUrl
             
             if (joke != null && imageUrl != null) {
                 FunnyJokeSuccess(
@@ -58,5 +79,6 @@ fun FunnyJokeApp(repository: FunnyJokeRepository) {
                 }
             }
         }
+    }
     }
 }

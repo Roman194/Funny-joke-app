@@ -1,4 +1,4 @@
-package com.example.funny_joke_app.ui
+package com.example.funny_joke_app
 
 import com.example.funny_joke_app.models.FunnyJokeUI
 import com.example.funny_joke_app.models.data.ErrorResponse

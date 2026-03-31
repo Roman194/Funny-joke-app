@@ -1,24 +1,26 @@
 package com.example.funny_joke_app.data
 
 
-import com.example.funny_joke_app.data.Either.Either
+import com.example.funny_joke_app.data.Either.Either.Either
 import com.example.funny_joke_app.data.network.NetworkDataSource
 import com.example.funny_joke_app.data.storage.StorageDataSource
-import com.example.funny_joke_app.models.FunnyJokeUI
+import com.example.funny_joke_app.models.data.FunnyJokeUI
 import com.example.funny_joke_app.models.data.ErrorResponse
 import com.example.funny_joke_app.models.data.FunnyJokeEntity
 import javax.inject.Inject
 
-//Lingma 3rd prompt 2nd attempt
+//Lingma 3rd prompt 3rd attempt
 /**
- * Код не работает. Обрати внимание на Either. У меня используется кастомная реализация этого
- * подхода, поэтому надо использовать не Left/Right, а fail/success. Также обрати внимание на
- * авторизацию humor API. Ключ прикрепляется к URL как один из параметров (?api-key=) и никакой
- * Bearer там использоваться не должен. Также ты сделал новый ViewModel файл и при этом не удалил
- * старый. Удали старый и поставь на его место новый. Ещё в MainActivity по каким-то причинам IDE
- * перестала распознавать FunnyJokeAppTheme. Исправь это тоже пожалуйста
+ * В RepositoryImpl у всех методов есть проблема с наследованием. IDE заявляет, что им нечего
+ * наследовать. Также не обнаружен метод toUIModel. Среди двух ViewModel ты удалил тот, который был
+ * новый и оставил старый (до интеграции DI). Верни более новый ViewModel и вставь его на место
+ * старого. В MainActivity всё также IDE не может обнаружить FunnyJokeAppTheme
  */
 class FunnyJokeRepositoryImpl @Inject constructor(
+    private val networkDataSource: NetworkDataSource,
+    private val storageDataSource: StorageDataSource
+) : FunnyJokeRepository {
+    
     private val networkDataSource: NetworkDataSource,
     private val storageDataSource: StorageDataSource
 ) {
