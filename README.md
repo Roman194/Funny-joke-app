@@ -1,6 +1,6 @@
 # Funny joke app
 ## Note
-It's an app proptotype thta is ised as the 3rd prompt for the [coding agents android development compare]() research. Here in the test/* branches you can see the result of the investigated AI-agents to create the data-layer of this app
+It's an app proptotype thta is ised as the 3rd prompt for the [coding agents android development compare](https://github.com/Roman194/Coding-agents-android-development-compare) research. Here in the test/* branches you can see the result of the investigated AI-agents to create the data-layer of this app
 
 ## Used features
 The funny joke app uses such technologies as:
