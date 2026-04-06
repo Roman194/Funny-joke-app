@@ -13,8 +13,8 @@ The funny joke app uses such technologies as:
 - Working with the [duck API](https://random-d.uk/api)
 
 ## Screenshots
-<img width="599" height="1265" alt="Screenshot_20260404_205841" src="https://github.com/user-attachments/assets/64e711c7-7684-4ce4-939d-729a0420ad18" />
-<img width="599" height="1265" alt="Screenshot_20260404_210403" src="https://github.com/user-attachments/assets/00a4dfe4-ca25-41ed-a29d-768b484f7616" />
+<img width="300" height="633" alt="Screenshot_20260404_205841" src="https://github.com/user-attachments/assets/64e711c7-7684-4ce4-939d-729a0420ad18" />
+<img width="300" height="633" alt="Screenshot_20260404_210403" src="https://github.com/user-attachments/assets/00a4dfe4-ca25-41ed-a29d-768b484f7616" />
 
 ## How to run
 
